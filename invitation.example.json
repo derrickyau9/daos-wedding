@@ -1,0 +1,47 @@
+{
+  "names": [
+    "Iris",
+    "Rowan"
+  ],
+  "date": "2030-05-18",
+  "time": "16:30",
+  "venue": {
+    "zh": "湖畔花园",
+    "en": "The Lake Garden"
+  },
+  "address": {
+    "zh": "白蔷薇露台 · 湖西小径 18 号",
+    "en": "Rose Terrace · 18 West Lake Lane"
+  },
+  "mapUrl": "",
+  "message": {
+    "zh": "这一天，我们想和你坐在一起，\n看湖面闪光，听晚风吹过树梢。\n等到第一盏灯亮起，一起举杯。",
+    "en": "Come sit with us where the water catches the light. When the first lanterns glow, let’s raise a glass together."
+  },
+  "theme": "wine",
+  "garden": true,
+  "images": [
+    {
+      "src": "demo/lake.webp",
+      "alt": {
+        "zh": "盛开的蔷薇与湖上的白帆",
+        "en": "Garden roses and a white sail at sunset"
+      },
+      "focus": [
+        54,
+        48
+      ]
+    },
+    {
+      "src": "demo/rings.webp",
+      "alt": {
+        "zh": "阳光下的对戒与红丝带",
+        "en": "A pair of gold bands and a crimson ribbon in sunlight"
+      },
+      "focus": [
+        50,
+        46
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+@media (pointer: coarse) {
+  html[data-garden-approach] { scroll-snap-type: y proximity; }
+  html[data-garden-approach] .dw-garden { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+
+.dw-garden {
+  --shot: min(100%, 60svh, 720px);
+  display: grid;
+  grid-template-columns: var(--shot);
+  justify-content: center;
+  align-content: center;
+  min-height: 100svh;
+  padding: 16px 0 0;
+  background: #fff;
+  color: #482c29;
+}
+
+.dw-garden .dw-garden__frame {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(100svh - 74px);
+  aspect-ratio: 9/16;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: linear-gradient(#9ccdea, #feddd3 41%, #9d9c66);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.dw-garden__frame picture, .dw-garden__frame img, .dw-garden__surface, .dw-garden__frame canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.dw-garden__surface { opacity: 0; }
+.dw-garden__frame:not([data-engine="poster"]) .dw-garden__surface { opacity: 1; }
+.dw-garden .dw-garden__frame:not([data-engine="poster"]) { cursor: grab; }
+.dw-garden .dw-garden__frame[data-dragging] { cursor: grabbing; }
+.dw-garden__play {
+  position: absolute;
+  bottom: 5%;
+  right: 6%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #22120c73;
+  color: white;
+}
+.dw-garden__bar, .dw-garden__bar > * { display: flex; align-items: center; }
+.dw-garden__bar {
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 0 clamp(15px, 3vw, 32px);
+  font-size: 14px;
+  letter-spacing: .045em;
+}
+.dw-garden__bar > * { gap: 6px; }
+.dw-garden__bar > span { color: #745e57; }
+.dw-garden__bar > button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.dw-garden__bar a { min-height: 44px; text-decoration: none; color: inherit; }
+.dw-garden :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+@media (max-width: 365px) {
+  .dw-garden__bar { padding: 0 10px; letter-spacing: normal; font-size: 13px; }
+}
+@media (min-aspect-ratio: 9/10) {
+  .dw-garden { --shot: min(100%, calc((100svh - 74px) * 16 / 9), 1640px); }
+  .dw-garden .dw-garden__frame { aspect-ratio: 16/9; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dw-garden__surface { transition: opacity .32s ease-out; }
+  .dw-garden__frame[data-phase="finished"] + .dw-garden__bar a svg {
+    animation: garden-forward 1.7s ease-in-out .35s 3;
+  }
+  @keyframes garden-forward { 50% { transform: translateY(3px); } }
+}
